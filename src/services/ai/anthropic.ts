@@ -15,9 +15,9 @@ import type {
   ConstraintExtractInput,
 } from "@/services/ai/types";
 
-const MAX_OUTPUT_TOKENS = 2048;
+const MAX_OUTPUT_TOKENS = 4096;
 const SMOKE_MAX_TOKENS = 32;
-const REQUEST_TIMEOUT_MS = 30000;
+const REQUEST_TIMEOUT_MS = 45000;
 
 const EXTRACT_SYSTEM_PROMPT = [
   "你是一个旅行约束提取器。用户会提供一段旅行需求或聊天记录。",
@@ -44,6 +44,7 @@ const EXTRACT_SYSTEM_PROMPT = [
   "openQuestions": ["需要用户澄清的问题"]
 }`,
   "硬性规则：明确的日期、航班、口岸、已购票为 HARD；想去/最好为 SOFT；不要/不坐为 NEGATIVE；歧义为 UNKNOWN 且 needsConfirmation=true。",
+  "输出精简规则：只输出合法 JSON，不加前后说明；sourceQuote 控制在 25 字以内，value 只保留最关键的 1-3 个字段，不要输出冗长字段。",
 ].join("\n");
 
 const CHANGE_SYSTEM_PROMPT = [

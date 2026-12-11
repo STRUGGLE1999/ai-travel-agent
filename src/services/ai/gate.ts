@@ -136,7 +136,12 @@ export function createGatedAiProvider(ctx: GateContext): AiProvider {
         // Failing to cache must not fail the request.
       }
       return result;
-    } catch {
+    } catch (error) {
+      console.error("[AI Gate Degraded]", {
+        taskType: input.taskType,
+        model,
+        error: error instanceof Error ? error.message : String(error),
+      });
       const result = await input.fallback();
       return degrade(result, "真实模型调用失败或输出无法通过校验，已降级为演示解析");
     }
